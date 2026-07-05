@@ -77,8 +77,13 @@ Crear ejecutable Android de desarrollo:
 ```bash
 npx eas login
 npx eas init
-npx expo start --dev-client --tunnel (para probar app)
-npm run build:android:dev
+npx eas-cli build -p android --profile development
+```
+
+Probar la app instalada como development build:
+
+```bash
+npx expo start --dev-client --tunnel -c
 ```
 
 Crear APK Android instalable sin depender del servidor de desarrollo:
@@ -87,7 +92,7 @@ Crear APK Android instalable sin depender del servidor de desarrollo:
 npm run build:android:apk
 ```
 
-Si se quiere llamar EAS directamente, el paquete correcto es `eas-cli` y el comando queda disponible en este proyecto porque esta instalado como dependencia de desarrollo.
+El paquete correcto para EAS es `eas-cli`. Por eso, si no tienes `eas` instalado globalmente, usa `npx eas-cli ...`.
 
 ## Estado actual
 
